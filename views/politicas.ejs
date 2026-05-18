@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-gradient-primary text-white py-5">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold">Políticas de la Tienda</h1>
+        <p class="lead">Términos y condiciones de KickZone HN</p>
+      </div>
+    </section>
+
+    <!-- Políticas -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            
+            <!-- Política de Envíos -->
+            <div class="card mb-4 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">
+                  <i class="fas fa-shipping-fast text-primary me-2"></i>
+                  Política de Envíos
+                </h3>
+                <p class="text-muted">
+                  Realizamos envíos a todo Honduras. Los tiempos de entrega varían según la ubicación:
+                </p>
+                <ul class="text-muted">
+                  <li>Tegucigalpa y San Pedro Sula: 2-3 días hábiles</li>
+                  <li>Otras ciudades principales: 4-5 días hábiles</li>
+                  <li>Zonas rurales: 5-7 días hábiles</li>
+                </ul>
+                <p class="text-muted">
+                  El costo de envío se calcula automáticamente según tu ubicación al momento del checkout. 
+                  Envíos gratuitos en compras mayores a L. 850.
+                </p>
+              </div>
+            </div>
+
+            <!-- Política de Devoluciones -->
+            <div class="card mb-4 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">
+                  <i class="fas fa-undo text-success me-2"></i>
+                  Política de Devoluciones y Cambios
+                </h3>
+                <p class="text-muted">
+                  Aceptamos devoluciones y cambios dentro de los 7 días posteriores a la recepción del producto, 
+                  siempre que se cumplan las siguientes condiciones:
+                </p>
+                <ul class="text-muted">
+                  <li>El producto debe estar sin usar y en perfectas condiciones</li>
+                  <li>Debe conservar su empaque original y etiquetas</li>
+                  <li>Las camisas personalizadas solo son elegibles para cambio por talla, no para devolución</li>
+                  <li>Los gastos de envío de devolución corren por cuenta del cliente</li>
+                </ul>
+                <p class="text-muted">
+                  Para iniciar una devolución o cambio, contáctanos a través de nuestro correo o WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <!-- Política de Privacidad -->
+            <div class="card mb-4 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">
+                  <i class="fas fa-shield-alt text-danger me-2"></i>
+                  Política de Privacidad
+                </h3>
+                <p class="text-muted">
+                  En KickZone HN respetamos tu privacidad y protegemos tus datos personales:
+                </p>
+                <ul class="text-muted">
+                  <li>Recopilamos solo la información necesaria para procesar tus pedidos</li>
+                  <li>No compartimos tu información con terceros sin tu consentimiento</li>
+                  <li>Utilizamos medidas de seguridad para proteger tus datos</li>
+                  <li>Puedes solicitar la eliminación de tus datos en cualquier momento</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Garantía de Calidad -->
+            <div class="card mb-4 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">
+                  <i class="fas fa-certificate text-warning me-2"></i>
+                  Garantía de Calidad
+                </h3>
+                <p class="text-muted">
+                  Todos nuestros productos cuentan con garantía de calidad:
+                </p>
+                <ul class="text-muted">
+                  <li>Si recibes un producto defectuoso, lo reemplazamos sin costo adicional</li>
+                  <li>Garantizamos que los colores y diseños coincidan con las imágenes mostradas</li>
+                  <li>La personalización (nombre y número) está garantizada contra errores de impresión</li>
+                  <li>Cualquier problema de calidad será resuelto en un plazo máximo de 48 horas</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Métodos de Pago -->
+            <div class="card mb-4 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">
+                  <i class="fas fa-credit-card text-info me-2"></i>
+                  Métodos de Pago
+                </h3>
+                <p class="text-muted">
+                  Aceptamos los siguientes métodos de pago:
+                </p>
+                <ul class="text-muted">
+                  <li>Tarjetas de crédito y débito (Visa, Mastercard)</li>
+                  <li>Transferencias bancarias</li>
+                  <li>Pago contra entrega (zonas seleccionadas)</li>
+                </ul>
+                <p class="text-muted">
+                  Todos los pagos son procesados de forma segura y encriptada.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

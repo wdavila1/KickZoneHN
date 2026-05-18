@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-gradient-primary text-white py-5">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold">Blog de KickZone HN</h1>
+        <p class="lead">Noticias, consejos y todo sobre el mundo del fútbol</p>
+        
+        <!-- Solo mostrar botón de crear si el usuario es admin -->
+        <% if (typeof usuario !== 'undefined' && usuario && usuario.rol === 'admin') { %>
+          <a href="/admin/noticias/crear" class="btn btn-light btn-lg mt-3">
+            <i class="fas fa-plus me-2"></i>Crear Nueva Noticia
+          </a>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-5">
+      <div class="container">
+        <!-- Blog posts simplificados desde la base de datos -->
+        <% if (noticias && noticias.length > 0) { %>
+          <div class="row g-4">
+            <% noticias.forEach(noticia => { 
+              let badgeClass = 'bg-primary';
+              let badgeText = 'Información';
+              if (noticia.Etiqueta === 'exito') {
+                badgeClass = 'bg-success';
+                badgeText = 'Éxito';
+              } else if (noticia.Etiqueta === 'advertencia') {
+                badgeClass = 'bg-warning';
+                badgeText = 'Advertencia';
+              } else if (noticia.Etiqueta === 'peligro') {
+                badgeClass = 'bg-danger';
+                badgeText = 'Peligro';
+              }
+            %>
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 sombra-suave">
+                  <div class="blog-card-img-container">
+                    <img 
+                      src="<%= noticia.Imagen_Principal || '/placeholder.svg?height=300&width=400' %>" 
+                      class="blog-card-img" 
+                      alt="<%= noticia.Titulo %>"
+                    >
+                  </div>
+                  <div class="card-body">
+                    <span class="badge <%= badgeClass %> mb-2"><%= badgeText %></span>
+                    <h5 class="card-title fw-bold"><%= noticia.Titulo %></h5>
+                    <% if (noticia.Subtitulo) { %>
+                      <p class="text-muted small"><%= noticia.Subtitulo %></p>
+                    <% } %>
+                    <p class="card-text text-muted">
+                      <%= noticia.Contenido.substring(0, 150) %>...
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <small class="text-muted">
+                        <i class="far fa-calendar me-1"></i>
+                        <%= new Date(noticia.Fecha_Publicacion).toLocaleDateString('es-HN', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+                        <i class="far fa-clock ms-2 me-1"></i>
+                        <%= noticia.Tiempo_Lectura %>
+                      </small>
+                      <a href="/blog/<%= noticia.ID_Noticia %>" class="btn btn-sm btn-outline-primary">Leer más</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="text-center py-5">
+            <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
+            <h3>No hay noticias publicadas</h3>
+            <p class="text-muted">Vuelve pronto para ver nuevas noticias del mundo del fútbol</p>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

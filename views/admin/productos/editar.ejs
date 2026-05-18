@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %> - KickZone HN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <div class="contenedor-admin">
+    <!-- Sidebar -->
+    <aside class="sidebar-admin">
+      <div class="logo-admin">
+        <h3>KickZone HN</h3>
+        <p class="texto-pequeno">Panel Admin</p>
+      </div>
+      <nav class="menu-admin">
+        <a href="/admin" class="item-menu">
+          <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="/admin/productos" class="item-menu activo">
+          <i class="fas fa-tshirt"></i> Productos
+        </a>
+        <a href="/admin/cupones" class="item-menu">
+          <i class="fas fa-ticket-alt"></i> Cupones
+        </a>
+        <a href="/admin/pedidos" class="item-menu">
+          <i class="fas fa-shopping-cart"></i> Pedidos
+        </a>
+        <a href="/" class="item-menu">
+          <i class="fas fa-home"></i> Ir al Sitio
+        </a>
+        <a href="/auth/logout" class="item-menu">
+          <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="contenido-admin">
+      <div class="encabezado-admin">
+        <h1><%= titulo %></h1>
+        <a href="/admin/productos" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Volver
+        </a>
+      </div>
+
+      <div class="container-fluid">
+        <div class="card">
+          <div class="card-body">
+            <form action="/admin/productos/editar/<%= producto.ProductoID %>" method="POST" enctype="multipart/form-data">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="nombre" class="form-label">Nombre del Producto *</label>
+                  <input type="text" class="form-control" id="nombre" name="nombre" value="<%= producto.Nombre %>" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="precio" class="form-label">Precio (L.) *</label>
+                  <input type="number" step="0.01" class="form-control" id="precio" name="precio" value="<%= producto.Precio %>" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción *</label>
+                <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required><%= producto.Descripcion %></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label for="stock" class="form-label">Stock *</label>
+                  <input type="number" class="form-control" id="stock" name="stock" value="<%= producto.Stock %>" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="categoriaID" class="form-label">Categoría *</label>
+                  <select class="form-select" id="categoriaID" name="categoriaID" required>
+                    <% categorias.forEach(cat => { %>
+                      <option value="<%= cat.CategoriaID %>" <%= cat.CategoriaID === producto.CategoriaID ? 'selected' : '' %>>
+                        <%= cat.Nombre %>
+                      </option>
+                    <% }) %>
+                  </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="subcategoriaID" class="form-label">Subcategoría</label>
+                  <select class="form-select" id="subcategoriaID" name="subcategoriaID">
+                    <option value="">Ninguna</option>
+                    <% subcategorias.forEach(sub => { %>
+                      <option value="<%= sub.SubcategoriaID %>" data-categoria="<%= sub.CategoriaID %>" <%= sub.SubcategoriaID === producto.SubcategoriaID ? 'selected' : '' %>>
+                        <%= sub.Nombre %>
+                      </option>
+                    <% }) %>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Aqui agregue campos para materiales, peso y anio-->
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label for="materiales" class="form-label">Materiales</label>
+                  <input type="text" class="form-control" id="materiales" name="materiales" value="<%= producto.Materiales || '' %>" placeholder="Ej: 100% Poliéster">
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="peso" class="form-label">Peso (lb)</label>
+                  <input type="number" step="0.001" class="form-control" id="peso" name="peso" value="<%= producto.Peso || '' %>" placeholder="Ej: 0.250">
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="anio" class="form-label">Año</label>
+                  <input type="number" class="form-control" id="anio" name="anio" value="<%= producto.Anio || '' %>" placeholder="Ej: 2024">
+                </div>
+              </div>
+
+              <!-- Imágenes actuales -->
+              <div class="mb-3">
+                <label class="form-label">Imágenes Actuales</label>
+                <div class="row g-2">
+                  <% imagenes.forEach(img => { %>
+                    <div class="col-md-2">
+                      <div class="card">
+                        <img src="<%= img.RutaImagen %>" class="card-img-top" alt="Imagen">
+                        <div class="card-body p-2">
+                          <% if (img.EsPrincipal) { %>
+                            <span class="badge bg-primary w-100 mb-1">Principal</span>
+                          <% } %>
+                          <button type="button" class="btn btn-sm btn-danger w-100" onclick="eliminarImagen(<%= img.ImagenID %>)">
+                            <i class="fas fa-trash"></i> Eliminar
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="imagenes" class="form-label">Agregar Nuevas Imágenes (máximo 10)</label>
+                <input type="file" class="form-control" id="imagenes" name="imagenes" multiple accept="image/*">
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+                <a href="/admin/productos" class="btn btn-secondary">Cancelar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('categoriaID').addEventListener('change', function() {
+      const categoriaSeleccionada = this.value;
+      const selectSubcategoria = document.getElementById('subcategoriaID');
+      const opciones = selectSubcategoria.querySelectorAll('option');
+      
+      opciones.forEach(opcion => {
+        if (opcion.value === '') {
+          opcion.style.display = 'block';
+          return;
+        }
+        
+        const categoriaOpcion = opcion.getAttribute('data-categoria');
+        if (categoriaSeleccionada === '' || categoriaOpcion === categoriaSeleccionada) {
+          opcion.style.display = 'block';
+        } else {
+          opcion.style.display = 'none';
+        }
+      });
+      
+      // Reset subcategoría si no es válida para la nueva categoría
+      if (selectSubcategoria.value !== '') {
+        const opcionSeleccionada = selectSubcategoria.querySelector(`option[value="${selectSubcategoria.value}"]`);
+        if (opcionSeleccionada && opcionSeleccionada.style.display === 'none') {
+          selectSubcategoria.value = '';
+        }
+      }
+    });
+
+    async function eliminarImagen(imagenID) {
+      if (!confirm('¿Estás seguro de eliminar esta imagen?')) return
+      
+      try {
+        const response = await fetch(`/admin/productos/eliminar-imagen/${imagenID}`, {
+          method: 'POST'
+        })
+        const data = await response.json()
+        
+        if (data.exito) {
+          location.reload()
+        } else {
+          alert('Error al eliminar la imagen')
+        }
+      } catch (error) {
+        console.error(' Error:', error)
+        alert('Error al eliminar la imagen')
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <main>
+    <!-- Hero Section -->
+    <!-- Aplicando degradado igual al de contacto -->
+    <section class="bg-gradient-primary text-white py-5">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">Quiénes Somos</h1>
+        <p class="lead animate__animated animate__fadeInUp">Conoce la historia detrás de KickZone HN</p>
+      </div>
+    </section>
+
+    <!-- Nuestra Historia -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row align-items-center justify-content-center g-4">
+          <div class="col-md-5 text-center text-md-start">
+            <h2 class="fw-bold mb-4">Nuestra Historia</h2>
+            <p class="text-muted">
+              KickZone HN nació con la idea de unir dos pasiones: el fútbol y el estilo. Iniciamos como un pequeño proyecto enfocado en ofrecer camisas de fútbol auténticas y personalizables, brindando a los fanáticos la oportunidad de vestir los colores de su equipo favorito con orgullo. Con el tiempo, nos estamos consolidando como una tienda digital dedicada a ofrecer productos de calidad, atención cercana y una experiencia de compra moderna y segura. 
+            </p>
+            <p class="text-muted">
+              Nuestra meta siempre ha sido conectar a los amantes del fútbol con su pasión, llevando el espíritu del juego a cada prenda que ofrecemos. En KickZone HN, creemos que cada camiseta cuenta una historia, y estamos aquí para ayudarte a contar la tuya.
+            </p>
+          </div>
+          <div class="col-md-5 d-flex justify-content-center">
+            <!-- Imagen centrada con tamaño proporcional -->
+            <img src="/images/LogoVerdeAzulTexto.png" 
+                 alt="Tienda KickZone HN" 
+                 class="img-fluid rounded sombra-suave"
+                 style="max-width: 100%; max-height: 300px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="bg-light py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card h-100 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <div class="text-center mb-3">
+                  <i class="fas fa-bullseye fa-3x text-primary"></i>
+                </div>
+                <h3 class="text-center fw-bold mb-3">Nuestra Misión</h3>
+                <p class="text-muted text-center">
+                  Somos una tienda especializada en camisas de fútbol que busca ofrecer a nuestros clientes productos auténticos, personalizables y de alta calidad. Nos comprometemos a brindar una experiencia de compra confiable, moderna y accesible, conectando la pasión futbolera con el estilo personal de cada cliente. En KICKZONE HN trabajamos para que cada aficionado pueda expresar su identidad a través del fútbol, promoviendo la autenticidad, la pasión y la excelencia en cada detalle.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-0 sombra-suave">
+              <div class="card-body p-4">
+                <div class="text-center mb-3">
+                  <i class="fas fa-eye fa-3x text-primary"></i>
+                </div>
+                <h3 class="text-center fw-bold mb-3">Nuestra Visión</h3>
+                <p class="text-muted text-center">
+                  Para el año 2029, seremos una tienda líder en la venta de camisas de fútbol personalizables en Honduras, reconocida por nuestra innovación, calidad y compromiso con los fanáticos. Buscamos consolidarnos como referente en el comercio electrónico deportivo, ofreciendo una plataforma moderna, confiable y sostenible que inspire a los amantes del fútbol a vivir y vestir su pasión de manera única y auténtica.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">Nuestros Valores</h2>
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center">
+              <i class="fas fa-star fa-3x text-warning mb-3"></i>
+              <h5 class="fw-bold">Calidad</h5>
+              <p class="text-muted">Productos premium que superan expectativas</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center">
+              <i class="fas fa-handshake fa-3x text-primary mb-3"></i>
+              <h5 class="fw-bold">Confianza</h5>
+              <p class="text-muted">Relaciones duraderas con nuestros clientes</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center">
+              <i class="fas fa-lightbulb fa-3x text-danger mb-3"></i>
+              <h5 class="fw-bold">Innovación</h5>
+              <p class="text-muted">Siempre buscando mejorar y evolucionar</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center">
+              <i class="fas fa-heart fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Pasión</h5>
+              <p class="text-muted">Amor por el fútbol en todo lo que hacemos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

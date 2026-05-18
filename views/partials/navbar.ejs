@@ -1,0 +1,102 @@
+<!-- Rediseño completo del navbar con glasmorphism, efectos scroll y nuevo icono de usuario -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top" id="navbar">
+  <div class="container">
+    <!-- Logo y titulo alineados a la izquierda -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="/" style="padding: 0.75rem 0;">
+      <img src="/images/logo-kickzone.png" alt="KickZone HN" style="height: 60px; margin-right: 12px;" class="navbar-logo">
+      <span class="navbar-title">KickZone HN</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Enlaces de navegación en el centro-derecha -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link <%= paginaActual === 'inicio' ? 'active' : '' %>" href="/">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= paginaActual === 'productos' ? 'active' : '' %>" href="/productos">Tienda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= paginaActual === 'quienes-somos' ? 'active' : '' %>" href="/quienes-somos">Quiénes Somos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= paginaActual === 'blog' ? 'active' : '' %>" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= paginaActual === 'contacto' ? 'active' : '' %>" href="/contacto">Contacto</a>
+        </li>
+        
+        <!-- Carrito -->
+        <li class="nav-item">
+          <a class="nav-link" href="/carrito">
+            <i class="fas fa-shopping-cart"></i>
+            <% if (carrito && carrito.length > 0) { %>
+              <span class="badge bg-danger"><%= carrito.length %></span>
+            <% } %>
+          </a>
+        </li>
+        
+        <!-- Usuario: icono minimalista con dropdown funcional -->
+        <% if (usuario) { %>
+          <!-- Si está logueado, mostrar dropdown con opciones -->
+          <li class="nav-item dropdown">
+            <a class="nav-link user-icon-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-user"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+
+              <li><a class="dropdown-item disabled" href="#"><i class="fas fa-user"></i> <%= usuario.nombre %></a></li>
+              <% if (usuario.rol === 'admin') { %>
+                <li><a class="dropdown-item" href="/admin"><i class="fas fa-cog"></i> Ir al panel</a></li>
+                <li><hr class="dropdown-divider"></li>
+              <% } else { %>
+                <!-- Added "Mis Pedidos" link for regular customers -->
+                <li><a class="dropdown-item" href="/carrito/mis-pedidos"><i class="fas fa-box"></i> Mis Pedidos</a></li>
+                <li><hr class="dropdown-divider"></li>
+              <% } %>
+              
+              
+              <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+            </ul>
+          </li>
+        <% } else { %>
+          <!-- Si NO está logueado, redirige directamente a login sin dropdown -->
+          <li class="nav-item">
+            <a class="nav-link user-icon-link" href="/auth/login">
+              <i class="fas fa-user"></i>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Script para efecto scroll en navbar glasmorphism -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navbar = document.getElementById('navbar');
+  let lastScrollTop = 0;
+
+  window.addEventListener('scroll', function() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Si estamos al inicio (scroll < 50px), usar color oscuro sólido
+    if (scrollTop < 50) {
+      navbar.classList.remove('navbar-glassmorphic');
+      navbar.classList.add('navbar-solid');
+    } 
+    // Si desplazamos más, aplicar glasmorphism
+    else {
+      navbar.classList.remove('navbar-solid');
+      navbar.classList.add('navbar-glassmorphic');
+    }
+    
+    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  });
+});
+</script>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %> - KickZone HN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <style>
+    /* Estilos para encabezados ordenables */
+    .sortable-header {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding-right: 20px;
+    }
+    .sortable-header:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+    .sortable-header::after {
+      content: '\f0dc';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 8px;
+      opacity: 0.3;
+    }
+    .sortable-header.asc::after {
+      content: '\f0de';
+      opacity: 1;
+    }
+    .sortable-header.desc::after {
+      content: '\f0dd';
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor-admin">
+    <!-- Sidebar -->
+    <aside class="sidebar-admin">
+      <div class="logo-admin">
+        <h3>KickZone HN</h3>
+        <p class="texto-pequeno">Panel Admin</p>
+      </div>
+      <nav class="menu-admin">
+        <a href="/admin" class="item-menu">
+          <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="/admin/productos" class="item-menu activo">
+          <i class="fas fa-tshirt"></i> Productos
+        </a>
+        <a href="/admin/cupones" class="item-menu">
+          <i class="fas fa-ticket-alt"></i> Cupones
+        </a>
+        <a href="/admin/pedidos" class="item-menu">
+          <i class="fas fa-shopping-cart"></i> Pedidos
+        </a>
+        <a href="/" class="item-menu">
+          <i class="fas fa-home"></i> Ir al Sitio
+        </a>
+        <a href="/auth/logout" class="item-menu">
+          <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="contenido-admin">
+      <div class="encabezado-admin">
+        <h1><%= titulo %></h1>
+        <a href="/admin/productos/crear" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Crear Producto
+        </a>
+      </div>
+
+      <div class="container-fluid">
+        <% if (typeof mensaje !== 'undefined') { %>
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <%= mensaje %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        <% } %>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover" id="tablaProductos">
+                <thead>
+                  <tr>
+                    <!-- Agregado clase sortable-header y data-column para ordenamiento -->
+                    <th class="sortable-header" data-column="0">ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Subcategoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (productos.length === 0) { %>
+                    <tr>
+                      <td colspan="7" class="text-center">No hay productos registrados</td>
+                    </tr>
+                  <% } else { %>
+                    <% productos.forEach(producto => { %>
+                      <tr>
+                        <td><%= producto.ProductoID %></td>
+                        <td><%= producto.Nombre %></td>
+                        <td><%= producto.NombreCategoria %></td>
+                        <td><%= producto.NombreSubcategoria || 'N/A' %></td>
+                        <td class="text-nowrap">L. <%= producto.Precio.toFixed(2) %></td>
+                        <td>
+                          <% if (producto.Stock > 10) { %>
+                            <span class="badge bg-success"><%= producto.Stock %></span>
+                          <% } else if (producto.Stock > 0) { %>
+                            <span class="badge bg-warning"><%= producto.Stock %></span>
+                          <% } else { %>
+                            <span class="badge bg-danger">Agotado</span>
+                          <% } %>
+                        </td>
+                        <td>
+                          <a href="/admin/productos/editar/<%= producto.ProductoID %>" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                          </a>
+                          <form action="/admin/productos/eliminar/<%= producto.ProductoID %>" method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este producto?')">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script para ordenamiento de tabla por ID -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const table = document.getElementById('tablaProductos');
+      const headers = table.querySelectorAll('.sortable-header');
+      
+      headers.forEach(header => {
+        header.addEventListener('click', function() {
+          const columnIndex = parseInt(this.dataset.column);
+          const tbody = table.querySelector('tbody');
+          const rows = Array.from(tbody.querySelectorAll('tr')).filter(row => row.cells.length > 1);
+          
+          // Determinar dirección de ordenamiento
+          let direction = 'asc';
+          if (this.classList.contains('asc')) {
+            direction = 'desc';
+          }
+          
+          // Remover clases de todos los headers
+          headers.forEach(h => h.classList.remove('asc', 'desc'));
+          
+          // Agregar clase al header actual
+          this.classList.add(direction);
+          
+          // Ordenar filas
+          rows.sort((a, b) => {
+            const aValue = parseInt(a.cells[columnIndex].textContent);
+            const bValue = parseInt(b.cells[columnIndex].textContent);
+            
+            if (direction === 'asc') {
+              return aValue - bValue;
+            } else {
+              return bValue - aValue;
+            }
+          });
+          
+          // Reordenar en el DOM
+          rows.forEach(row => tbody.appendChild(row));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Animate CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <main>
+    <!-- Aqui añadí la sección del carrousel -->
+    <section id="carouselPrincipal" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselPrincipal" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselPrincipal" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselPrincipal" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="/images/banner5.webp" class="d-block w-100" alt="Camisas de Fútbol">
+          <div class="carousel-caption d-none d-md-block">
+            <h2 class="display-4 fw-bold">Camisas Oficiales 2025</h2>
+            <p class="lead">Las últimas colecciones de tus equipos favoritos</p>
+            <!-- Cambiando botones a azul principal consistente -->
+            <a href="/productos" class="btn btn-lg" style="background-color: #393fff; border-color: #393fff; color: white;">Comprar Ahora</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="/images/banner6.jpg" class="d-block w-100" alt="Camisas Retro">
+          <div class="carousel-caption d-none d-md-block">
+            <h2 class="display-4 fw-bold">Colección Retro</h2>
+            <p class="lead">Revive la historia del fútbol con nuestras camisas clásicas</p>
+            <a href="/productos?categoria=3" class="btn btn-lg" style="background-color: #393fff; border-color: #393fff; color: white;">Ver Retro</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="/images/bannerMundial2.jpeg" class="d-block w-100" alt="Personalización">
+          <div class="carousel-caption d-none d-md-block">
+            <h2 class="display-4 fw-bold">Selección Nacional</h2>
+            <p class="lead">Vive la pasión del futbol</p>
+            <a href="/productos?categoria=2" class="btn btn-lg" style="background-color: #393fff; border-color: #393fff; color: white;">Ver Selecciones</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselPrincipal" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselPrincipal" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </section>
+
+    <!-- Añadiendo eslogan y promocion-->
+    <section class="promo-section text-center">
+      <div class="container">
+        <h2 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+          ¡Viste la Pasión del Fútbol!
+        </h2>
+        <p class="lead mb-5 animate__animated animate__fadeInUp">
+          En KickZone HN encontrarás las mejores camisas de fútbol con personalización premium
+        </p>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="promo-card">
+              <i class="fas fa-percent fa-4x mb-3"></i>
+              <h4 class="fw-bold">Ofertas Especiales</h4>
+              <p>Descuentos de hasta 30% con cupones</p>
+              <a href="/productos" class="btn btn-light">Ver Ofertas</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="promo-card">
+              <i class="fas fa-truck fa-4x mb-3"></i>
+              <h4 class="fw-bold">Envío Gratis</h4>
+              <p>En compras mayores a L. 850 en todo Honduras</p>
+              <a href="/productos" class="btn btn-light">Comprar Ahora</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="promo-card">
+              <i class="fas fa-gift fa-4x mb-3"></i>
+              <h4 class="fw-bold">Cupones Exclusivos</h4>
+              <p>Regístrate y usa el cupon HN15</p>
+              <a href="/auth/registro" class="btn btn-light">Registrarse</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Explora Nuestras Categorías</h2>
+        
+        <!-- Sección de vlubes-->
+        <div class="mb-5">
+          <h3 class="mb-4 fw-bold">Clubes</h3>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <a href="/productos?categoria=1&subcategoria=1" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/LaLiga.png" alt="La Liga" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">La Liga</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="/productos?categoria=1&subcategoria=2" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/PL.jpg" alt="Premier League" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">Premier League</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="/productos?categoria=1&subcategoria=3" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/lnh.jpg" alt="Liga Nacional de Honduras" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">Liga Nacional HN</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selecciones-->
+        <div class="mb-5">
+          <h3 class="mb-4 fw-bold">Selecciones</h3>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <a href="/productos?categoria=2&subcategoria=4" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/uefa.jpg" alt="UEFA" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">UEFA</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="/productos?categoria=2&subcategoria=5" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/conmebol.jpg" alt="CONMEBOL" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">CONMEBOL</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="col-md-4">
+              <a href="/productos?categoria=2&subcategoria=6" class="text-decoration-none">
+                <div class="category-image-card">
+                  <img src="/images/concacaf.jpg" alt="CONCACAF" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">CONCACAF</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retro -->
+        <div class="mb-5">
+          <h3 class="mb-4 fw-bold">Retro</h3>
+          <div class="row">
+            <div class="col-12">
+              <a href="/productos?categoria=3" class="text-decoration-none">
+                <div class="category-image-card category-image-card-wide">
+                  <img src="/images/banner7.jpg" alt="Retro" class="img-fluid">
+                  <div class="category-overlay">
+                    <h4 class="category-title">Camisas Retro Clásicas</h4>
+                    <div class="category-shop-now">
+                      <span>COMPRAR AHORA</span>
+                      <i class="fas fa-arrow-right ms-2"></i>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Características -->
+    <section class="bg-light py-5">
+      <div class="container">
+        <h2 class="text-center mb-4 fw-bold">¿Por Qué Elegirnos?</h2>
+        <div class="row g-4">
+          <div class="col-md-3 text-center">
+            <i class="fas fa-tshirt fa-3x mb-3" style="color: #405CE9;"></i>
+            <h5>Personalización</h5>
+            <p class="text-muted">Agrega tu nombre y número favorito</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-shipping-fast fa-3x mb-3" style="color: #405CE9;"></i>
+            <h5>Envío Rápido</h5>
+            <p class="text-muted">Entrega a todo Honduras</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-star fa-3x mb-3" style="color: #405CE9;"></i>
+            <h5>Calidad Premium</h5>
+            <p class="text-muted">Materiales de primera calidad</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-lock fa-3x mb-3" style="color: #405CE9;"></i>
+            <h5>Pago Seguro</h5>
+            <p class="text-muted">Transacciones protegidas</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- JS Personalizado -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

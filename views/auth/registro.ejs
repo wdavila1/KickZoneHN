@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card sombra-suave">
+          <div class="card-body p-5">
+            <div class="text-center mb-4">
+              <i class="fas fa-user-plus fa-4x text-success mb-3"></i>
+              <h2 class="fw-bold">Crear Cuenta</h2>
+              <p class="text-muted">Únete a la familia KickZone HN</p>
+            </div>
+
+            <% if (error) { %>
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i><%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            <% } %>
+
+            <form action="/auth/registro" method="POST" class="necesita-validacion" novalidate>
+              <div class="mb-3">
+                <label for="nombre" class="form-label">
+                  <i class="fas fa-user me-2"></i>Nombre
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="nombre" 
+                  name="nombre" 
+                  placeholder="Juan Pérez"
+                  required
+                  minlength="3"
+                >
+                <div class="invalid-feedback">
+                  El nombre debe tener al menos 3 caracteres.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="correo" class="form-label">
+                  <i class="fas fa-envelope me-2"></i>Correo Electrónico
+                </label>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="correo" 
+                  name="correo" 
+                  placeholder="tu@correo.com"
+                  required
+                >
+                <div class="invalid-feedback">
+                  Por favor ingresa un correo válido.
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="telefono" class="form-label">
+                    <i class="fas fa-phone me-2"></i>Teléfono
+                  </label>
+                  <input 
+                    type="tel" 
+                    class="form-control" 
+                    id="telefono" 
+                    name="telefono" 
+                    placeholder="9999-9999"
+                    required
+                    pattern="[0-9]{4}-[0-9]{4}"
+                  >
+                  <div class="invalid-feedback">
+                    Formato: 9999-9999
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="direccion" class="form-label">
+                    <i class="fas fa-map-marker-alt me-2"></i>Dirección
+                  </label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="direccion" 
+                    name="direccion" 
+                    placeholder="Tu dirección"
+                    required
+                  >
+                  <div class="invalid-feedback">
+                    La dirección es obligatoria.
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="contrasena" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Contraseña
+                  </label>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="contrasena" 
+                    name="contrasena" 
+                    placeholder="••••••••"
+                    required
+                    minlength="6"
+                  >
+                  <div class="invalid-feedback">
+                    Mínimo 6 caracteres.
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="confirmarContrasena" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Confirmar Contraseña
+                  </label>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="confirmarContrasena" 
+                    name="confirmarContrasena" 
+                    placeholder="••••••••"
+                    required
+                    minlength="6"
+                  >
+                  <div class="invalid-feedback">
+                    Las contraseñas deben coincidir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 mb-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                  <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                </button>
+              </div>
+
+              <div class="text-center">
+                <p class="text-muted mb-0">
+                  ¿Ya tienes cuenta? 
+                  <a href="/auth/login" class="text-decoration-none fw-bold">Inicia sesión aquí</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <%- include('../partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  
+  <script>
+    // Validación adicional para confirmar contraseñas
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const contrasena = document.getElementById('contrasena').value;
+      const confirmar = document.getElementById('confirmarContrasena').value;
+      
+      if (contrasena !== confirmar) {
+        e.preventDefault();
+        alert('Las contraseñas no coinciden');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-gradient-primary text-white py-5">
+      <div class="container text-center">
+        <h1 class="display-4 fw-bold">Contáctanos</h1>
+        <p class="lead">Estamos aquí para ayudarte</p>
+      </div>
+    </section>
+
+    <!-- Información de Contacto y Formulario -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          
+          <!-- Información de Contacto -->
+          <div class="col-lg-4">
+            <div class="card border-0 sombra-suave h-100">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-4">Información de Contacto</h3>
+                
+                <div class="mb-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-map-marker-alt fa-2x me-3" style="color: #55A5E1;"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Dirección</h6>
+                      <p class="text-muted mb-0">
+                        Tegucigalpa, Honduras<br>
+                        2 piso, Mall Multiplaza
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-phone fa-2x me-3" style="color: #55A5E1;"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Teléfono</h6>
+                      <p class="text-muted mb-0">
+                        +504 9999-9999<br>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-envelope fa-2x me-3" style="color: #55A5E1;"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Correo Electrónico</h6>
+                      <p class="text-muted mb-0">
+                        info@kickzonehn.com<br>
+                        ventas@kickzonehn.com
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-clock fa-2x me-3" style="color: #55A5E1;"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Horario de Atención</h6>
+                      <p class="text-muted mb-0">
+                        Lunes a Viernes: 9:00 AM - 6:00 PM<br>
+                        Sábados: 9:00 AM - 2:00 PM<br>
+                        Domingos: Cerrado
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h6 class="fw-bold mb-3">Síguenos en Redes Sociales</h6>
+                <div class="redes-sociales">
+                  <a href="#" class="me-3" style="color: #1877F2;"><i class="fab fa-facebook fa-2x"></i></a>
+                  <a href="https://www.instagram.com/kickzonehn/" class="me-3" style="color: #E4405F;"><i class="fab fa-instagram fa-2x"></i></a>
+                  <a href="https://wa.link/24fp43" style="color: #25D366;"><i class="fab fa-whatsapp fa-2x"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de Contacto -->
+          <div class="col-lg-8">
+            <div class="card border-0 sombra-suave">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-4">Envíanos un Mensaje</h3>
+                
+                <form class="necesita-validacion" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nombre" class="form-label fw-bold">Nombre Completo</label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        id="nombre" 
+                        name="nombre" 
+                        placeholder="Tu nombre"
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Por favor ingresa tu nombre.
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="correo" class="form-label fw-bold">Correo Electrónico</label>
+                      <input 
+                        type="email" 
+                        class="form-control" 
+                        id="correo" 
+                        name="correo" 
+                        placeholder="tu@correo.com"
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Por favor ingresa un correo válido.
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="telefono" class="form-label fw-bold">Teléfono</label>
+                      <input 
+                        type="tel" 
+                        class="form-control" 
+                        id="telefono" 
+                        name="telefono" 
+                        placeholder="9999-9999"
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Por favor ingresa tu teléfono.
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="asunto" class="form-label fw-bold">Asunto</label>
+                      <select class="form-select" id="asunto" name="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        <option value="consulta">Consulta General</option>
+                        <option value="pedido">Información sobre Pedido</option>
+                        <option value="producto">Consulta sobre Producto</option>
+                        <option value="devolucion">Devolución o Cambio</option>
+                        <option value="otro">Otro</option>
+                      </select>
+                      <div class="invalid-feedback">
+                        Por favor selecciona un asunto.
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="mensaje" class="form-label fw-bold">Mensaje</label>
+                      <textarea 
+                        class="form-control" 
+                        id="mensaje" 
+                        name="mensaje" 
+                        rows="6" 
+                        placeholder="Escribe tu mensaje aquí..."
+                        required
+                      ></textarea>
+                      <div class="invalid-feedback">
+                        Por favor escribe tu mensaje.
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, #393FFF 0%, #69FF69 100%); color: white; border: none;">
+                        <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="alert alert-info mt-4" role="alert">
+                  <i class="fas fa-info-circle me-2"></i>
+                  <strong>Nota:</strong> Responderemos tu mensaje en un plazo máximo de 24 horas.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Added Google Maps section -->
+        <div class="row mt-5">
+          <div class="col-12">
+            <div class="card border-0 sombra-suave">
+              <div class="card-body p-0">
+                <h3 class="fw-bold p-4 mb-0">Nuestra Ubicación</h3>
+                <div class="ratio ratio-16x9">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d488.9928436601039!2d-87.18485163565803!3d14.08868816803073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa32711f11c45%3A0x2087a0ff9bdbdb6a!2sMall%20Multiplaza%20Tegucigalpa!5e1!3m2!1ses!2shn!4v1764219643650!5m2!1ses!2shn"
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  
+  <main>
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/productos">Productos</a></li>
+            <li class="breadcrumb-item"><a href="/productos?categoria=<%= producto.id_categoria %>"><%= producto.categoria_nombre %></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= producto.nombre %></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Detalle del Producto -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          
+          <!-- Galería de Imágenes -->
+          <div class="col-lg-6">
+            <div class="card border-0 sombra-suave">
+              <div class="card-body p-4">
+                <!-- Imagen Principal -->
+                <div class="mb-3">
+                  <img 
+                    id="imagenPrincipal" 
+                    src="<%= imagenes.length > 0 ? imagenes[0].ruta_imagen : '/placeholder.svg?height=500&width=500' %>" 
+                    alt="<%= producto.nombre %>" 
+                    class="img-fluid rounded"
+                    style="width: 100%; height: 500px; object-fit: contain; background-color: #f8f9fa; padding: 1rem;"
+                  >
+                </div>
+
+                <!-- Miniaturas -->
+                <% if (imagenes.length > 1) { %>
+                  <div class="d-flex gap-2 overflow-auto">
+                    <% imagenes.forEach((imagen, index) => { %>
+                      <img 
+                        src="<%= imagen.ruta_imagen %>" 
+                        alt="<%= producto.nombre %> - Imagen <%= index + 1 %>" 
+                        class="miniatura-imagen cursor-pointer <%= index === 0 ? 'miniatura-activa' : '' %>"
+                        onclick="cambiarImagen('<%= imagen.ruta_imagen %>', this)"
+                        style="width: 80px; height: 80px; object-fit: contain; background-color: #f8f9fa; padding: 0.5rem; border-radius: 8px; border: 2px solid transparent;"
+                      >
+                    <% }) %>
+                  </div>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información del Producto -->
+          <div class="col-lg-6">
+            <div class="card border-0 sombra-suave h-100">
+              <div class="card-body p-4">
+                
+                <!-- Categoría -->
+                <span class="badge bg-primary mb-2">
+                  <%= producto.categoria_nombre %>
+                  <% if (producto.subcategoria_nombre) { %>
+                    - <%= producto.subcategoria_nombre %>
+                  <% } %>
+                </span>
+
+                <!-- Nombre -->
+                <h1 class="fw-bold mb-3"><%= producto.nombre %></h1>
+
+                <!-- Precio -->
+                <h2 class="text-primary fw-bold mb-4">L. <%= producto.precio_base.toFixed(2) %></h2>
+
+                <!-- Stock -->
+                <div class="mb-4">
+                  <% if (producto.stock > 5) { %>
+                    <span class="badge bg-success">
+                      <i class="fas fa-check-circle me-1"></i>En Stock (<%= producto.stock %> disponibles)
+                    </span>
+                  <% } else if (producto.stock > 0) { %>
+                    <span class="badge bg-warning">
+                      <i class="fas fa-exclamation-triangle me-1"></i>Pocas unidades (<%= producto.stock %> disponibles)
+                    </span>
+                  <% } else { %>
+                    <span class="badge bg-danger">
+                      <i class="fas fa-times-circle me-1"></i>Agotado
+                    </span>
+                  <% } %>
+                </div>
+
+                <!-- Descripción -->
+                <p class="text-muted mb-4">
+                  <%= producto.descripcion || 'Sin descripción disponible' %>
+                </p>
+
+                <hr>
+
+                <!-- Formulario de Personalización -->
+                <form action="/carrito/agregar" method="POST" id="formAgregarCarrito">
+                  <input type="hidden" name="productoId" value="<%= producto.id_producto %>">
+
+                  <!-- Talla -->
+                  <div class="mb-3">
+                    <label for="talla" class="form-label fw-bold">
+                      <i class="fas fa-ruler me-2"></i>Talla
+                    </label>
+                    <select class="form-select" id="talla" name="talla" required>
+                      <option value="">Selecciona una talla</option>
+                      <option value="S">S - Small</option>
+                      <option value="M">M - Medium</option>
+                      <option value="L">L - Large</option>
+                      <option value="XL">XL - Extra Large</option>
+                      <option value="XXL">XXL - Double Extra Large</option>
+                    </select>
+                  </div>
+
+                  <!-- Personalización Opcional -->
+                  <div class="card bg-light mb-3">
+                    <div class="card-body">
+                      <div class="form-check mb-3">
+                        <input 
+                          class="form-check-input" 
+                          type="checkbox" 
+                          id="checkPersonalizacion" 
+                          onchange="togglePersonalizacion()"
+                        >
+                        <label class="form-check-label fw-bold" for="checkPersonalizacion">
+                          <i class="fas fa-edit me-2"></i>¿Deseas personalizar tu camisa? 
+                          <span class="text-primary">(+L. 80.00)</span>
+                        </label>
+                      </div>
+                      
+                      <div id="camposPersonalizacion" style="display: none;">
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <label for="nombrePersonalizado" class="form-label">Nombre</label>
+                            <input 
+                              type="text" 
+                              class="form-control" 
+                              id="nombrePersonalizado" 
+                              name="nombrePersonalizado" 
+                              placeholder="Ej: MESSI"
+                              maxlength="15"
+                            >
+                            <small class="text-muted">Máximo 15 caracteres</small>
+                          </div>
+                          <div class="col-md-6">
+                            <label for="numeroPersonalizado" class="form-label">Número</label>
+                            <input 
+                              type="number" 
+                              class="form-control text-center" 
+                              id="numeroPersonalizado" 
+                              name="numeroPersonalizado" 
+                              placeholder="Ej: 10"
+                              min="0"
+                              max="999"
+                            >
+                            <small class="text-muted">Del 0 al 999</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Cantidad -->
+                  <div class="mb-4">
+                    <label for="cantidad" class="form-label fw-bold">
+                      <i class="fas fa-shopping-basket me-2"></i>Cantidad
+                    </label>
+                    <div class="input-group" style="max-width: 150px;">
+                      <button class="btn btn-outline-secondary" type="button" onclick="cambiarCantidad(-1)">
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <input 
+                        type="number" 
+                        class="form-control text-center" 
+                        id="cantidad" 
+                        name="cantidad" 
+                        value="1" 
+                        min="1" 
+                        max="<%= producto.stock %>"
+                        readonly
+                      >
+                      <button class="btn btn-outline-secondary" type="button" onclick="cambiarCantidad(1)">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Botones de Acción -->
+                  <div class="d-grid gap-2">
+                    <% if (producto.stock > 0) { %>
+                      <% if (usuario) { %>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                          <i class="fas fa-shopping-cart me-2"></i>Agregar al Carrito
+                        </button>
+                        <button type="button" class="btn btn-success btn-lg" onclick="comprarAhora()">
+                          <i class="fas fa-bolt me-2"></i>Comprar Ahora
+                        </button>
+                      <% } else { %>
+                        <a href="/auth/login?mensaje=Debes iniciar sesión para comprar" class="btn btn-primary btn-lg">
+                          <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión para Comprar
+                        </a>
+                      <% } %>
+                    <% } else { %>
+                      <button type="button" class="btn btn-secondary btn-lg" disabled>
+                        <i class="fas fa-times-circle me-2"></i>Producto Agotado
+                      </button>
+                    <% } %>
+                  </div>
+                </form>
+
+                <!-- Características -->
+                <div class="mt-4">
+                  <h6 class="fw-bold mb-3">Características:</h6>
+                  <ul class="list-unstyled">
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>Material de alta calidad
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>Personalización opcional (+L. 80)
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>Envío a todo Honduras
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>Garantía de calidad
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tabs de Información Adicional -->
+        <div class="row mt-5">
+          <div class="col-12">
+            <div class="card border-0 sombra-suave">
+              <div class="card-body p-4">
+                <ul class="nav nav-tabs mb-4" id="tabsProducto" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-detalles" data-bs-toggle="tab" data-bs-target="#detalles" type="button">
+                      <i class="fas fa-info-circle me-2"></i>Detalles
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-tallas" data-bs-toggle="tab" data-bs-target="#tallas" type="button">
+                      <i class="fas fa-ruler me-2"></i>Guía de Tallas
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-mujer-ninos" data-bs-toggle="tab" data-bs-target="#mujer-ninos" type="button">
+                      <i class="fas fa-users me-2"></i>Mujer y Niños
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-mantenimiento" data-bs-toggle="tab" data-bs-target="#mantenimiento" type="button">
+                      <i class="fas fa-tools me-2"></i>Mantenimiento
+                    </button>
+                  </li>
+                </ul>
+
+                <div class="tab-content" id="tabsProductoContent">
+                  
+                  <!-- Tab Detalles -->
+                  <div class="tab-pane fade show active" id="detalles" role="tabpanel">
+                    <h5 class="fw-bold mb-3">Descripción Detallada</h5>
+                    <p class="text-muted">
+                      <%= producto.descripcion || 'Sin descripción disponible para este producto.' %>
+                    </p>
+                    
+                    <h6 class="fw-bold mt-4 mb-3">Especificaciones:</h6>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <ul class="list-unstyled">
+                          <% if (producto.tipo) { %>
+                            <li class="mb-2"><strong>Tipo:</strong> <%= producto.tipo %></li>
+                          <% } %>
+                          <% if (producto.materiales) { %>
+                            <li class="mb-2"><strong>Materiales:</strong> <%= producto.materiales %></li>
+                          <% } %>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <ul class="list-unstyled">
+                          <% if (producto.peso) { %>
+                            <li class="mb-2"><strong>Peso:</strong> <%= producto.peso %></li>
+                          <% } %>
+                          <% if (producto.anio) { %>
+                            <li class="mb-2"><strong>Año:</strong> <%= producto.anio %></li>
+                          <% } %>
+                        </ul>
+                      </div>
+                    </div>
+                    
+                    <h6 class="fw-bold mt-4 mb-3">Características Generales:</h6>
+                    <ul class="text-muted">
+                      <li>Tecnología Dri-FIT para absorción de humedad</li>
+                      <li>Diseño ergonómico para máxima comodidad</li>
+                      <li>Colores resistentes al lavado</li>
+                      <li>Personalización con tecnología de sublimación</li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab Guía de Tallas -->
+                  <div class="tab-pane fade" id="tallas" role="tabpanel">
+                    <h5 class="fw-bold mb-3">Guía de Tallas - Hombre</h5>
+                    <p class="text-muted mb-4">Encuentra la talla perfecta para ti. Todas las medidas están en centímetros.</p>
+                    <img 
+                      src="/images/JerseySizeChart.png" 
+                      alt="Guía de tallas para hombre" 
+                      class="img-fluid rounded sombra-suave"
+                      style="max-width: 600px;"
+                    >
+                  </div>
+
+                  <!-- Tab Mujer y Niños -->
+                  <div class="tab-pane fade" id="mujer-ninos" role="tabpanel">
+                    <h5 class="fw-bold mb-3">Guía de Tallas - Mujer y Niños</h5>
+                    <p class="text-muted mb-4">Guía de tallas especial para mujer y niños.</p>
+                    <img 
+                      src="/images/WomanKidsSizeChart.png" 
+                      alt="Guía de tallas para mujer y niños" 
+                      class="img-fluid rounded sombra-suave"
+                      style="max-width: 600px;"
+                    >
+                  </div>
+
+                  <!-- Tab Mantenimiento -->
+                  <div class="tab-pane fade" id="mantenimiento" role="tabpanel">
+                    <h5 class="fw-bold mb-3">Cuidado y Mantenimiento</h5>
+                    <p class="text-muted mb-4">Sigue estas recomendaciones para mantener tu camisa en perfectas condiciones.</p>
+                    <img 
+                      src="/images/mantenimiento.jpg" 
+                      alt="Guía de mantenimiento" 
+                      class="img-fluid rounded sombra-suave mb-4"
+                      style="max-width: 600px;"
+                    >
+                    <h6 class="fw-bold mb-3">Consejos:</h6>
+                    <ul class="text-muted">
+                      <li>Las camisetas con números o logotipos bordados o estampados en caliente no deben lavarse ni deshidratarse en la lavadora. ¡Lávelas a mano!</li>
+                      <li>No las sumerja en polvo ni agua hirviendo durante mucho tiempo, ni lave la posición del número ni del logotipo.</li>
+                      <li>No exponga el número al sol al secar la camiseta. Secarla en la dirección opuesta ayudará a conservar el número.</li>
+                      <li>Evite doblar el número al guardarla; se recomienda usar una percha o colgarla en la manga.</li>
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  
+  <%- include('../partials/footer') %>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  
+  <script>
+    // Cambiar imagen principal
+    function cambiarImagen(rutaImagen, elemento) {
+      document.getElementById('imagenPrincipal').src = rutaImagen;
+      
+      // Remover clase activa de todas las miniaturas
+      document.querySelectorAll('.miniatura-imagen').forEach(img => {
+        img.classList.remove('miniatura-activa');
+        img.style.borderColor = 'transparent';
+      });
+      
+      // Agregar clase activa a la miniatura seleccionada
+      elemento.classList.add('miniatura-activa');
+      elemento.style.borderColor = '#0d6efd';
+    }
+
+    // Cambiar cantidad
+    function cambiarCantidad(cambio) {
+      const input = document.getElementById('cantidad');
+      let valor = parseInt(input.value) + cambio;
+      const max = parseInt(input.max);
+      
+      if (valor < 1) valor = 1;
+      if (valor > max) valor = max;
+      
+      input.value = valor;
+    }
+
+    // Comprar ahora (agregar al carrito y redirigir al checkout)
+    function comprarAhora() {
+      const form = document.getElementById('formAgregarCarrito');
+      const formData = new FormData(form);
+      
+      // Validar talla
+      if (!formData.get('talla')) {
+        alert('Por favor selecciona una talla');
+        return;
+      }
+      
+      // Cambiar la acción del formulario temporalmente
+      const accionOriginal = form.action;
+      form.action = '/carrito/comprar-ahora';
+      form.submit();
+      form.action = accionOriginal;
+    }
+
+    // Validación del formulario
+    document.getElementById('formAgregarCarrito').addEventListener('submit', function(e) {
+      const talla = document.getElementById('talla').value;
+      
+      if (!talla) {
+        e.preventDefault();
+        alert('Por favor selecciona una talla');
+        return false;
+      }
+    });
+
+    function togglePersonalizacion() {
+      const checkbox = document.getElementById('checkPersonalizacion');
+      const campos = document.getElementById('camposPersonalizacion');
+      const nombreInput = document.getElementById('nombrePersonalizado');
+      const numeroInput = document.getElementById('numeroPersonalizado');
+      
+      if (checkbox.checked) {
+        campos.style.display = 'block';
+      } else {
+        campos.style.display = 'none';
+        nombreInput.value = '';
+        numeroInput.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

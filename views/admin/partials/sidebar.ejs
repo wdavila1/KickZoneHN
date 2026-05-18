@@ -1,0 +1,38 @@
+<!-- Sidebar de Administración -->
+<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+  <div class="position-sticky pt-3">
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link <%= paginaActual === 'admin-dashboard' ? 'active' : '' %>" href="/admin">
+          <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= paginaActual === 'admin-productos' ? 'active' : '' %>" href="/admin/productos">
+          <i class="fas fa-tshirt me-2"></i>Productos
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= paginaActual === 'admin-cupones' ? 'active' : '' %>" href="/admin/cupones">
+          <i class="fas fa-ticket-alt me-2"></i>Cupones
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <%= paginaActual === 'admin-pedidos' ? 'active' : '' %>" href="/admin/pedidos">
+          <i class="fas fa-shopping-cart me-2"></i>Pedidos
+        </a>
+      </li>
+      <!-- Added blog/news section link -->
+      <li class="nav-item">
+        <a class="nav-link <%= paginaActual === 'admin-noticias' ? 'active' : '' %>" href="/admin/noticias">
+          <i class="fas fa-newspaper me-2"></i>Noticias
+        </a>
+      </li>
+      <li class="nav-item mt-3">
+        <a class="nav-link text-danger" href="/auth/logout">
+          <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
